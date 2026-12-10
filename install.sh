@@ -66,6 +66,19 @@ copiar() { # fichero_en_extra destino (copia: xfconf sustituye los enlaces)
   cp "$REPO/extra/$1" "$HOME/$2"
 }
 
+configurar_terminal() { # solo la primera vez, para no pisar cambios posteriores
+  local marca="$HOME/.local/state/dotfiles-terminal-v2"
+  [ -e "$marca" ] && return
+  copiar xfce4-terminal.xml .config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml
+  # xfconf puede estar en marcha con los valores antiguos en memoria
+  if [ -n "${DISPLAY:-}" ] && command -v xfconf-query >/dev/null 2>&1; then
+    xfconf-query -c xfce4-terminal -p /font-use-system -n -t bool -s false || true
+    xfconf-query -c xfce4-terminal -p /font-name -n -t string -s "MesloLGS Nerd Font Mono 10" || true
+  fi
+  mkdir -p "$(dirname "$marca")"
+  touch "$marca"
+}
+
 if [ "${1:-}" != "--solo-config" ]; then
   instalar_paquetes
   instalar_fuentes
@@ -73,7 +86,7 @@ fi
 enlazar
 fc-cache -f 2>/dev/null || true
 enlazar_cursor
-copiar xfce4-terminal.xml .config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml
+configurar_terminal
 copiar fondoPantalla.jpg "Imágenes/fondoPantalla.jpg"
 
 [ -d "$BACKUP" ] && echo "Tus ficheros anteriores están en $BACKUP"

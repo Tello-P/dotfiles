@@ -11,7 +11,7 @@
   <property name="color-bold" type="string" value="#7fbaff"/>
   <property name="color-palette" type="string" value="#0a1230;#d94f4f;#4fd1a5;#e0c068;#5b8cff;#8a63e6;#4fd0e8;#c5cfe6;#3d4f7a;#ef6b6b;#7ae8c0;#f0d98a;#7fa8ff;#a98af0;#7fe3f5;#eef2fb"/>
   <property name="color-bold-is-bright" type="bool" value="true"/>
-  <property name="font-name" type="string" value="Monospace 10"/>
+  <property name="font-name" type="string" value="MesloLGS Nerd Font Mono 10"/>
   <property name="misc-always-show-tabs" type="bool" value="false"/>
   <property name="misc-bell" type="bool" value="false"/>
   <property name="misc-bell-urgent" type="bool" value="false"/>
@@ -43,5 +43,5 @@
   <property name="scrolling-lines" type="uint" value="50000"/>
   <property name="scrolling-unlimited" type="bool" value="true"/>
   <property name="tab-activity-color" type="string" value="#81813d3d9c9c"/>
-  <property name="font-use-system" type="bool" value="true"/>
+  <property name="font-use-system" type="bool" value="false"/>
 </channel>
