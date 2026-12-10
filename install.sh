@@ -71,6 +71,7 @@ if [ "${1:-}" != "--solo-config" ]; then
   instalar_fuentes
 fi
 enlazar
+fc-cache -f 2>/dev/null || true
 enlazar_cursor
 copiar xfce4-terminal.xml .config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml
 copiar fondoPantalla.jpg "Imágenes/fondoPantalla.jpg"
