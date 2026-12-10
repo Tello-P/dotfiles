@@ -1,13 +1,13 @@
 format = """
-[](#FF9E57)\
+[](#B34700)\
 $python\
 $username\
-[](bg:#FFC857 fg:#FF9E57)\
+[](bg:#8A6100 fg:#B34700)\
 $directory\
-[](fg:#FFC857 bg:#7EDB8F)\
+[](fg:#8A6100 bg:#1E7A3C)\
 $git_branch\
 $git_status\
-[](fg:#7EDB8F bg:#4FD1C5)\
+[](fg:#1E7A3C bg:#0F766E)\
 $c\
 $elixir\
 $elm\
@@ -18,11 +18,11 @@ $julia\
 $nodejs\
 $nim\
 $rust\
-[](fg:#4FD1C5 bg:#5CC8FF)\
+[](fg:#0F766E bg:#0369A1)\
 $docker_context\
-[](fg:#5CC8FF bg:#8FB0FF)\
+[](fg:#0369A1 bg:#1D4ED8)\
 $time\
-[ ](fg:#8FB0FF)\
+[ ](fg:#1D4ED8)\
 """
 command_timeout = 5000
 # Disable the blank line at the start of the prompt
@@ -31,12 +31,12 @@ command_timeout = 5000
 # You can also replace your username with a neat symbol like  to save some space
 [username]
 show_always = true
-style_user = "fg:#101418 bg:#FF9E57"
-style_root = "fg:#101418 bg:#FF9E57"
+style_user = "bold fg:#FFFFFF bg:#B34700"
+style_root = "bold fg:#FFFFFF bg:#B34700"
 format = '[$user ]($style)'
 
 [directory]
-style = "fg:#101418 bg:#FFC857"
+style = "bold fg:#FFFFFF bg:#8A6100"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -56,74 +56,74 @@ truncation_symbol = "…/"
 
 [c]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [docker_context]
 symbol = " "
-style = "fg:#101418 bg:#5CC8FF"
+style = "bold fg:#FFFFFF bg:#0369A1"
 format = '[ $symbol $context ]($style)$path'
 
 [elixir]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [elm]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [git_branch]
 symbol = ""
-style = "fg:#101418 bg:#7EDB8F"
+style = "bold fg:#FFFFFF bg:#1E7A3C"
 format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "fg:#101418 bg:#7EDB8F"
+style = "bold fg:#FFFFFF bg:#1E7A3C"
 format = '[$all_status$ahead_behind ]($style)'
 
 [golang]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [haskell]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [java]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [julia]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [nodejs]
 symbol = ""
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [nim]
 symbol = " "
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [python]
-style = "fg:#101418 bg:#FF9E57"
+style = "bold fg:#FFFFFF bg:#B34700"
 format = '[(\($virtualenv\) )]($style)'
 
 [rust]
 symbol = ""
-style = "fg:#101418 bg:#4FD1C5"
+style = "bold fg:#FFFFFF bg:#0F766E"
 format = '[ $symbol ($version) ]($style)'
 
 [time]
 disabled = false
 time_format = "%R" # Hour:Minute Format
-style = "fg:#101418 bg:#8FB0FF"
+style = "bold fg:#FFFFFF bg:#1D4ED8"
 format = '[ $time ]($style)'
