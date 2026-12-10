@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# fastfetch con logo de EndeavourOS girando en 3D (eje Y), colores rotando. Corre en segundo plano.
+import math, os, re, subprocess, sys, time
+
+PERIOD = float(os.environ.get("PERIOD", 14))   # segundos por vuelta (más alto = más lento)
+FPS = int(os.environ.get("FPS", 20))
+COLOR_PERIOD = float(os.environ.get("COLOR_PERIOD", 18))  # segundos por rotación de colores
+PAL = [(241, 136, 60), (216, 64, 138), (127, 63, 191)]  # naranja, magenta, morado
+
+def ff(*a):
+    return subprocess.run(["fastfetch", "--pipe", "false", *a], capture_output=True, text=True).stdout
+
+if not sys.stdout.isatty():
+    sys.stdout.write(ff()); sys.exit()
+
+# Logo: tres marcadores para identificar cada color
+M = ["1;2;3", "4;5;6", "7;8;9"]
+raw = ff("--logo", "EndeavourOS", *sum([[f"--logo-color-{i+1}", f"38;2;{M[i]}"] for i in range(3)], []))
+tok = re.compile(r"\x1b\[([0-9;]*)m")
+rows = []
+for line in raw.splitlines():
+    line = line.removeprefix("\x1b[m")
+    end = line.find("\x1b[m")
+    seg = line[:end] if end >= 0 else line
+    cells, cur, pos = [], 0, 0
+    for m in tok.finditer(seg):
+        cells += [(c, cur) for c in seg[pos:m.start()]]
+        pos = m.end()
+        for i in range(3):
+            if m.group(1) == f"38;2;{M[i]}": cur = i
+    cells += [(c, cur) for c in seg[pos:]]
+    if any(c != " " for c, _ in cells): rows.append(cells)
+W = max(len(r) for r in rows)
+rows = [r + [(" ", 0)] * (W - len(r)) for r in rows]
+info = ff("--logo", "none").splitlines()
+N = max(len(rows), len(info))
+col = W + 3
+
+def lerp(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+
+def frame_rows(t):
+    th = 2 * math.pi * t / PERIOD
+    s = math.cos(th)
+    if abs(s) < 0.07: s = 0.07 if s >= 0 else -0.07
+    bright = 0.35 + 0.65 * abs(math.cos(th))
+    p = (t / COLOR_PERIOD) * 3
+    k, fr = int(p) % 3, p % 1
+    cx = (W - 1) / 2
+    out = []
+    for r, cells in enumerate(rows):
+        # leve perspectiva: las filas altas/bajas se estrechan según el lado que se acerca
+        y = (r - len(rows) / 2) / (len(rows) / 2)
+        sr = s * (1 + 0.12 * y * math.sin(th))
+        if abs(sr) < 0.07: sr = 0.07 if sr >= 0 else -0.07
+        buf, last = [], None
+        for x in range(W):
+            u = round(cx + (x - cx) / sr)
+            ch, idx = cells[u] if 0 <= u < W else (" ", 0)
+            if ch == " ":
+                buf.append(" "); continue
+            c = lerp(PAL[(idx + k) % 3], PAL[(idx + k + 1) % 3], fr)
+            code = "\x1b[1;38;2;%d;%d;%dm" % tuple(int(v * bright) for v in c)
+            if code != last: buf.append(code); last = code
+            buf.append(ch)
+        out.append("".join(buf) + "\x1b[m")
+    return out
+
+def draw(t, rows_n, H):
+    """Dibuja logo + info en posición absoluta (filas 1..N), sin tocar el cursor del usuario."""
+    o = ["\x1b7\x1b[?6l\x1b[%d;%dr" % (rows_n + 2, H)]   # guardar cursor, DECOM off, región de scroll
+    for r, line in enumerate(frame_rows(t)):
+        o.append("\x1b[%d;1H%s" % (r + 1, line))
+    for r in range(len(info)):
+        o.append("\x1b[%d;%dH%s\x1b[m\x1b[K" % (r + 1, col, info[r]))
+    o.append("\x1b8")                                     # restaurar cursor (y DECOM)
+    os.write(tty_fd, "".join(o).encode())
+
+H0 = os.get_terminal_size().lines
+if H0 < N + 8:                      # terminal pequeña: fastfetch normal, sin animación
+    sys.stdout.write(ff()); sys.exit()
+
+tty_fd = os.open("/dev/tty", os.O_RDWR)
+shell = os.getppid()
+shell_pgid = os.getpgid(shell)
+w = sys.stdout.write
+# Cabecera fija: limpia, reserva N+1 filas arriba y deja el prompt en la región inferior
+w("\x1b[H\x1b[2J\x1b[3J\x1b[%d;%dr\x1b[?6h" % (N + 2, H0))
+sys.stdout.flush()
+
+if os.fork():                       # el padre vuelve al prompt; el hijo anima en segundo plano
+    sys.exit()
+sys.stdin.close(); sys.stdout = open(os.devnull, "w")
+t0 = time.time()
+try:
+    while True:
+        try: os.kill(shell, 0)
+        except OSError: break
+        try: fg = os.tcgetpgrp(tty_fd)
+        except OSError: break
+        if fg == shell_pgid:        # solo anima con el prompt libre (no pisa vim, htop, etc.)
+            draw(time.time() - t0, N, os.get_terminal_size(tty_fd).lines)
+        time.sleep(1 / FPS)
+except (OSError, KeyboardInterrupt):
+    pass
