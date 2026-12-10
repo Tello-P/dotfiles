@@ -51,6 +51,14 @@ enlazar() {
   done < <(find "$REPO/home" -type f -print0)
 }
 
+enlazar_cursor() {
+  local rel=.icons/Qogir-Dark
+  [ "$HOME/$rel" -ef "$REPO/extra/icons/Qogir-Dark" ] && return
+  if [ -e "$HOME/$rel" ] || [ -L "$HOME/$rel" ]; then guardar "$rel"; fi
+  mkdir -p "$HOME/.icons"
+  ln -s "$REPO/extra/icons/Qogir-Dark" "$HOME/$rel"
+}
+
 copiar() { # fichero_en_extra destino (copia: xfconf sustituye los enlaces)
   cmp -s "$REPO/extra/$1" "$HOME/$2" && return
   if [ -e "$HOME/$2" ]; then guardar "$2"; fi
@@ -63,6 +71,7 @@ if [ "${1:-}" != "--solo-config" ]; then
   instalar_fuentes
 fi
 enlazar
+enlazar_cursor
 copiar xfce4-terminal.xml .config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml
 copiar fondoPantalla.jpg "Imágenes/fondoPantalla.jpg"
 
