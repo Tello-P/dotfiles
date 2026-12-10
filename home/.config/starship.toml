@@ -1,98 +1,129 @@
-# Prompt de dos líneas para fondo negro: texto de color, sin bloques.
-# Para cambiar los colores, edita solo [palettes.negro].
 format = """
-$username$directory$git_branch$git_status$python$c$elixir$elm$golang$haskell$java$julia$nodejs$nim$rust$docker_context$fill$time
-$character"""
+[](#FF9E57)\
+$python\
+$username\
+[](bg:#FFC857 fg:#FF9E57)\
+$directory\
+[](fg:#FFC857 bg:#7EDB8F)\
+$git_branch\
+$git_status\
+[](fg:#7EDB8F bg:#4FD1C5)\
+$c\
+$elixir\
+$elm\
+$golang\
+$haskell\
+$java\
+$julia\
+$nodejs\
+$nim\
+$rust\
+[](fg:#4FD1C5 bg:#5CC8FF)\
+$docker_context\
+[](fg:#5CC8FF bg:#8FB0FF)\
+$time\
+[ ](fg:#8FB0FF)\
+"""
 command_timeout = 5000
-palette = "negro"
+# Disable the blank line at the start of the prompt
+# add_newline = false
 
-[palettes.negro]
-usuario = "#8B98A5"
-carpeta = "#5CC8FF"
-rama = "#FFC857"
-cambios = "#FF7A70"
-lenguaje = "#7EDB8F"
-docker = "#4FD1C5"
-hora = "#FF9E57"
-
+# You can also replace your username with a neat symbol like  to save some space
 [username]
 show_always = true
-style_user = "usuario"
-style_root = "bold cambios"
-format = "[$user]($style) "
+style_user = "fg:#101418 bg:#FF9E57"
+style_root = "fg:#101418 bg:#FF9E57"
+format = '[$user ]($style)'
 
 [directory]
-style = "bold carpeta"
-read_only_style = "cambios"
+style = "fg:#101418 bg:#FFC857"
+format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
-[git_branch]
-symbol = " "
-style = "rama"
-format = "[$symbol$branch]($style) "
-
-[git_status]
-style = "cambios"
-format = "([$all_status$ahead_behind]($style) )"
-
-[python]
-style = "lenguaje"
-format = '[(\($virtualenv\) )]($style)'
+# Here is how you can shorten some long paths by text replacement
+# similar to mapped_locations in Oh My Posh:
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+# Keep in mind that the order matters. For example:
+# "Important Documents" = "  "
+# will not be replaced, because "Documents" was already substituted before.
+# So either put "Important Documents" before "Documents" or use the substituted version:
+# "Important  " = "  "
 
 [c]
-style = "lenguaje"
-format = "[c( $version)]($style) "
-
-[elixir]
-style = "lenguaje"
-format = "[elixir( $version)]($style) "
-
-[elm]
-style = "lenguaje"
-format = "[elm( $version)]($style) "
-
-[golang]
-style = "lenguaje"
-format = "[go( $version)]($style) "
-
-[haskell]
-style = "lenguaje"
-format = "[haskell( $version)]($style) "
-
-[java]
-style = "lenguaje"
-format = "[java( $version)]($style) "
-
-[julia]
-style = "lenguaje"
-format = "[julia( $version)]($style) "
-
-[nodejs]
-style = "lenguaje"
-format = "[node( $version)]($style) "
-
-[nim]
-style = "lenguaje"
-format = "[nim( $version)]($style) "
-
-[rust]
-style = "lenguaje"
-format = "[rust( $version)]($style) "
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
 
 [docker_context]
-style = "docker"
-format = "[docker $context]($style) "
+symbol = " "
+style = "fg:#101418 bg:#5CC8FF"
+format = '[ $symbol $context ]($style)$path'
 
-[fill]
-symbol = " "
+[elixir]
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[elm]
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[git_branch]
+symbol = ""
+style = "fg:#101418 bg:#7EDB8F"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "fg:#101418 bg:#7EDB8F"
+format = '[$all_status$ahead_behind ]($style)'
+
+[golang]
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[haskell]
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[java]
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[julia]
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[nodejs]
+symbol = ""
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[nim]
+symbol = " "
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
+
+[python]
+style = "fg:#101418 bg:#FF9E57"
+format = '[(\($virtualenv\) )]($style)'
+
+[rust]
+symbol = ""
+style = "fg:#101418 bg:#4FD1C5"
+format = '[ $symbol ($version) ]($style)'
 
 [time]
 disabled = false
-time_format = "%R"
-style = "bold hora"
-format = "[$time]($style)"
-
-[character]
-success_symbol = "[❯](bold lenguaje)"
-error_symbol = "[❯](bold cambios)"
+time_format = "%R" # Hour:Minute Format
+style = "fg:#101418 bg:#8FB0FF"
+format = '[ $time ]($style)'
