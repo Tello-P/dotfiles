@@ -869,9 +869,4 @@ if [[ $- == *i* ]] && command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init bash)"
 fi
 
-# `fastfetch` sin argumentos -> versión animada
-fastfetch() {
-  if [ $# -eq 0 ] && [ -t 1 ]; then ff-anim; else command fastfetch "$@"; fi
-}
-
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
