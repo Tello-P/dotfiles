@@ -8,7 +8,7 @@ BACKUP="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 
 PKGS=(xorg i3 i3blocks i3lock picom rofi dunst kitty xfce4-terminal feh flameshot dex
   policykit-1-gnome playerctl xss-lock brightnessctl pulseaudio-utils alsa-utils pavucontrol
-  thunar xdotool x11-xserver-utils xclip fzf zoxide bat tree neovim starship fastfetch
+  thunar xdotool xinput x11-xserver-utils xclip fzf zoxide bat tree neovim starship fastfetch
   imagemagick libnotify-bin power-profiles-daemon lm-sensors jq acpi curl xz-utils git
   arc-theme papirus-icon-theme fonts-noto-core fonts-font-awesome bash-completion)
 

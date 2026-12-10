@@ -1,3 +1,4 @@
+exec_always --no-startup-id ~/.config/i3/scripts/touchpad.sh
 exec --no-startup-id xrdb -merge ~/.Xresources
 exec --no-startup-id ~/.screenlayout/dual.sh
 # This file is a modified version based on default i3-config-wizard config
