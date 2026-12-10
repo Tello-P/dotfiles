@@ -1,5 +1,4 @@
 format = """
-[](#E6E6E6)\
 $python\
 $username\
 [](bg:#3A3A3A fg:#E6E6E6)\
@@ -22,7 +21,7 @@ $rust\
 $docker_context\
 [](fg:#505050 bg:#E6E6E6)\
 $time\
-[ ](fg:#E6E6E6)\
+[ ](fg:#E6E6E6)\
 """
 command_timeout = 5000
 # Disable the blank line at the start of the prompt
@@ -33,7 +32,7 @@ command_timeout = 5000
 show_always = true
 style_user = "fg:#111111 bg:#E6E6E6"
 style_root = "fg:#111111 bg:#E6E6E6"
-format = '[$user ]($style)'
+format = '[ $user ]($style)'
 
 [directory]
 style = "fg:#FFFFFF bg:#3A3A3A"
