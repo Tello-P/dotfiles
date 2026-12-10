@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# pactl traduce su salida; estos scripts la leen en ingles
+export LC_ALL=C.UTF-8 LANGUAGE=
 # i3blocks volume block for PipeWire (PulseAudio compatible)
 
 STEP=${1:-5%}

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# pactl traduce su salida; estos scripts la leen en ingles
+export LC_ALL=C.UTF-8 LANGUAGE=
 
 # audio-device-switch - audio device switch with a keybind
 # Adapted from this: 

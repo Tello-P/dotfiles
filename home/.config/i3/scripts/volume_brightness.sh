@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# pactl traduce su salida; estos scripts la leen en ingles
+export LC_ALL=C.UTF-8 LANGUAGE=
 
 # original source: https://gitlab.com/Nmoleo/i3-volume-brightness-indicator
 # changed to use brightnessctl [xbacklight is non functional on modern hardware]
